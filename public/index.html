@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#3b1720">
+  <title>ZappTicket | Ingressos instantâneos</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" onclick="showHome();return false"><img src="/zapp-ticket-mark.svg" alt="ZappTicket"><span>Zapp<span>Ticket</span><small>INGRESSOS INSTANTÂNEOS</small></span></a>
+  <nav><a href="#eventos" onclick="showHome()">Explorar eventos</a><a href="#minha-conta" id="myTicketsLink" hidden onclick="loadMyOrders()">Meus ingressos</a><a href="#painel" id="panelLink" hidden onclick="showPanel()">Painel</a></nav>
+  <div class="nav-actions"><button class="btn ghost" id="loginBtn" onclick="openAuth('login')">Entrar</button><button class="btn primary" id="registerBtn" onclick="openAuth('register')">Criar conta</button><button class="btn ghost" id="logoutBtn" hidden onclick="logout()">Sair</button></div>
+</header>
+<main>
+  <section class="hero" id="hero">
+    <div class="hero-copy"><span class="eyebrow">SEU PRÓXIMO MOMENTO COMEÇA AQUI</span><h1>Viva o evento.<br><em>Garanta seu ingresso.</em></h1><p>Descubra experiências incríveis e compre seus ingressos em poucos cliques.</p>
+      <div class="searchbar"><input id="searchInput" placeholder="Busque por evento, artista ou experiência"><input id="cityInput" placeholder="Cidade"><button class="btn primary" onclick="loadEvents()">Buscar</button></div>
+      <div class="trust"><span>✓ Compra simples</span><span>✓ Ingresso digital</span><span>✓ QR Code</span></div>
+    </div><div class="hero-art"><div class="orb"></div><img src="/zapp-ticket-mark.svg" alt="ZappTicket"></div>
+  </section>
+  <section class="section" id="eventos"><div class="section-heading"><div><span class="eyebrow">AGENDA ZAPP</span><h2>Eventos em destaque</h2><p>Escolha seu próximo momento inesquecível.</p></div><span class="live-dot">EVENTOS PUBLICADOS</span></div><div id="eventsGrid" class="events-grid"><div class="empty">Carregando eventos...</div></div></section>
+  <section class="section auth-section" id="authSection" hidden><div class="form-card"><button class="close" onclick="closeAuth()">×</button><span class="eyebrow">BEM-VINDO À ZAPP TICKET</span><h2 id="authTitle">Entre na sua conta</h2><form id="authForm"><label id="nameWrap" hidden>Nome completo<input id="authName" autocomplete="name"></label><label>E-mail<input id="authEmail" type="email" required autocomplete="email"></label><label>Senha<input id="authPassword" type="password" minlength="8" required autocomplete="current-password"></label><button class="btn primary wide" id="authSubmit">Entrar</button></form><p id="authSwitch" class="muted"></p><div id="authError" class="error"></div></div></section>
+  <section class="section" id="ordersSection" hidden><div class="section-heading"><div><span class="eyebrow">SUA CARTEIRA DIGITAL</span><h2>Meus ingressos</h2></div></div><div id="ordersList"></div></section>
+  <section class="section" id="panelSection" hidden><div class="section-heading"><div><span class="eyebrow">ÁREA DO ORGANIZADOR</span><h2>Painel de gestão</h2><p>Gerencie eventos, vendas e acesso.</p></div></div><div id="stats" class="stats"></div>
+    <div class="panel-grid"><div class="form-card"><h3>Criar evento</h3><form id="eventForm" class="stack">
+      <label>Nome do evento<input name="title" required></label><label>Descrição<textarea name="description" required></textarea></label><div class="two"><label>Categoria<input name="category" placeholder="Música, negócios..."></label><label>Local<input name="venue" required></label></div><div class="two"><label>Cidade<input name="city" required></label><label>UF<input name="state" maxlength="2"></label></div><label>Endereço<input name="address"></label><div class="two"><label>Início<input name="starts_at" type="datetime-local" required></label><label>Término<input name="ends_at" type="datetime-local"></label></div><label>URL da imagem (opcional)<input name="image_url" type="url"></label><label class="check"><input name="publish" type="checkbox"> Publicar imediatamente</label><button class="btn primary">Criar evento</button></form><div id="eventMessage" class="message"></div></div>
+    <div class="form-card"><h3>Criar lote de ingressos</h3><form id="ticketForm" class="stack"><label>Evento<select name="event_id" id="eventSelect" required><option value="">Selecione um evento</option></select></label><label>Nome do lote<input name="name" placeholder="Ex.: 1º lote - Pista" required></label><label>Descrição<input name="description"></label><div class="two"><label>Preço (R$)<input name="price" type="number" min="0" step=".01" required></label><label>Quantidade<input name="quantity_total" type="number" min="1" required></label></div><button class="btn primary">Adicionar ingressos</button></form><div id="ticketMessage" class="message"></div>
+      <hr><h3>Validar entrada</h3><form id="checkinForm" class="stack"><label>Código do ingresso<input name="code" placeholder="Cole o código do QR Code" required></label><button class="btn secondary">Validar check-in</button></form><div id="checkinMessage" class="message"></div></div></div><div class="form-card"><h3>Seus eventos</h3><div id="manageEvents"></div></div>
+  </section>
+</main>
+<footer>
+  <div class="footer-brand"><img src="/zapp-ticket-mark.svg" alt="ZappTicket"><div><b>ZappTicket</b><small>INGRESSOS INSTANTÂNEOS</small></div></div>
+  <div><p>Momentos especiais começam com um ingresso.</p><nav class="social-links" aria-label="Redes sociais"><a href="https://instagram.com/zappticket" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><span aria-hidden="true">IG</span></a><a href="https://facebook.com/zappticket" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><span aria-hidden="true">f</span></a><a href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><span aria-hidden="true">W</span></a></nav></div>
+  <div class="footer-institution"><small>CEO - Foundation - John DMatas Cóncordia</small><small>Santa Catarina, Brasil</small></div>
+  <small>© <span id="year"></span> ZappTicket. Plataforma demonstrativa.</small>
+</footer>
+<div id="modal" class="modal" hidden><div class="modal-box"><button class="close" onclick="closeModal()">×</button><div id="modalContent"></div></div></div>
+<div id="toast" class="toast"></div>
+</body></html>

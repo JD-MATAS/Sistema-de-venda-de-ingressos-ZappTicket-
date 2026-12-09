@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="ticket" x1="88" y1="82" x2="424" y2="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFC857"/>
+      <stop offset=".5" stop-color="#FF7139"/>
+      <stop offset="1" stop-color="#C73E1D"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="170" y1="120" x2="360" y2="390" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF4ED"/>
+      <stop offset="1" stop-color="#FFD6A5"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <circle cx="256" cy="256" r="218" fill="#3B1720" fill-opacity=".18" stroke="#FFC857" stroke-opacity=".42" stroke-width="10" stroke-dasharray="22 18"/>
+  <path d="M108 128c0-24 19-43 43-43h210c24 0 43 19 43 43v54c-30 0-54 24-54 54s24 54 54 54v94c0 24-19 43-43 43H151c-24 0-43-19-43-43v-94c30 0 54-24 54-54s-24-54-54-54Z" fill="url(#ticket)" stroke="#FFF4ED" stroke-width="16" stroke-linejoin="round"/>
+
+  <path d="M286 112 166 278c-12 17 0 41 21 41h78l-57 82c-12 18 12 38 27 23l123-151c13-16 1-40-20-40h-75l48-101c10-21-11-41-25-20Z" fill="url(#bolt)" stroke="#3B1720" stroke-width="10" stroke-linejoin="round" filter="url(#glow)"/>
+
+  <g fill="#FFF4ED">
+    <rect x="156" y="146" width="24" height="24" rx="5"/>
+    <rect x="188" y="146" width="24" height="24" rx="5"/>
+    <rect x="156" y="178" width="24" height="24" rx="5"/>
+    <rect x="188" y="178" width="24" height="24" rx="5"/>
+  </g>
+  <g fill="#FFF4ED">
+    <circle cx="154" cy="364" r="8"/><circle cx="154" cy="390" r="8"/><circle cx="180" cy="390" r="8"/>
+  </g>
+
+  <path d="M363 116l10 22 24 10-24 10-10 24-10-24-24-10 24-10Z" fill="#FFF4ED" filter="url(#glow)"/>
+  <circle cx="371" cy="70" r="9" fill="#FFC857"/>
+  <circle cx="396" cy="92" r="5" fill="#FF7139"/>
+</svg>
